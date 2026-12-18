@@ -1,5 +1,5 @@
 
-name: VideoPlatform Frontend Tests
+name: VideoPlatform CI/CD
 
 on:
   push:
@@ -17,6 +17,28 @@ jobs:
 
       - name: Check frontend file
         run: |
-          echo "Checking frontend files..."
           test -f "index (1) (1).html"
           echo "Frontend file found successfully!"
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy website to Azure
+        uses: azure/CLI@v2
+        with:
+          inlineScript: |
+            az storage blob upload \
+              --account-name videoplatforms2026 \
+              --container-name '$web' \
+              --name index.html \
+              --file "index (1) (1).html" \
+              --connection-string "$AZURE_STORAGE_CONNECTION_STRING" \
+              --overwrite
+        env:
+          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
