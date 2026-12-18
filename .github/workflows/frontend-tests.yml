@@ -1,0 +1,25 @@
+
+name: VideoPlatform Frontend Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test HTML file
+        run: |
+          python -c "from pathlib import Path; p=Path('index.html'); assert p.exists(), 'index.html is missing'; s=p.read_text(encoding='utf-8').lower(); assert '<html' in s, 'HTML element missing'; assert '<video' in s, 'Video elements missing'; print('Frontend tests passed successfully')"
