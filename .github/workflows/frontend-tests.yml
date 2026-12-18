@@ -1,3 +1,6 @@
+
+name: VideoPlatform Frontend Tests
+
 on:
   push:
     branches: [main]
@@ -15,6 +18,5 @@ jobs:
       - name: Check frontend file
         run: |
           echo "Checking frontend files..."
-          ls -la
-          test -f "index (1).html" || test -f "index.html"
+          test -f "index (1) (1).html"
           echo "Frontend file found successfully!"
