@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoPlatform</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #10111b; color: white; }
+header { padding: 25px 7%; background: #191a29; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 25px; font-weight: bold; color: #ff477e; }
+nav a { color: white; text-decoration: none; margin-left: 20px; }
+.hero { text-align: center; padding: 55px 20px 35px; }
+.hero h1 { font-size: 38px; margin-bottom: 10px; }
+.hero p { color: #b8b8c8; }
+.gallery { max-width: 1200px; margin: auto; padding: 25px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+.video-card { background: #202132; border-radius: 15px; overflow: hidden; padding: 12px; }
+video { width: 100%; height: 360px; object-fit: cover; background: #080910; border-radius: 10px; }
+.video-card h3 { margin: 12px 5px 5px; }
+.video-card p { color: #aaaabd; margin: 5px; font-size: 14px; }
+footer { text-align: center; padding: 30px; color: #999; }
+@media (max-width: 600px) { header { padding: 20px; } .hero h1 { font-size: 30px; } video { height: 300px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VideoPlatform</div>
+  <nav><a href="#">Home</a><a href="#videos">Videos</a></nav>
+</header>
+<section class="hero">
+  <h1>Discover Short Videos</h1>
+  <p>Watch, explore and enjoy creative video content.</p>
+</section>
+<section class="gallery" id="videos">
+  <div class="video-card">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://videoplatforms2026.blob.core.windows.net/vodeos/11975045_1080_1920_60fps.mp4?sp=r&st=2026-12-18T17:19:00Z&se=2026-12-25T01:34:00Z&spr=https&sv=2026-02-06&sr=b&sig=mgNn2jlxUp6%2BSJCt6OJrC%2BTtADTqu%2Fpsq5JbMmJFH0A%3D" type="video/mp4">
+    </video>
+    <h3>Video 1</h3><p>Explore and discover.</p>
+  </div>
+  <div class="video-card">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://videoplatforms2026.blob.core.windows.net/vodeos/12737263-uhd_3840_2160_24fps.mp4?sp=r&st=2026-12-18T17:24:29Z&se=2026-12-25T01:39:29Z&spr=https&sv=2026-02-06&sr=b&sig=umrPG1kiNvb%2Bhmn3RPdczHrLb4rrWwsbcA27q1XdX9k%3D" type="video/mp4">
+    </video>
+    <h3>Video 2</h3><p>Share your creativity.</p>
+  </div>
+  <div class="video-card">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://videoplatforms2026.blob.core.windows.net/vodeos/16343414-hd_1080_1920_24fps%20(1).mp4?sp=r&st=2026-12-18T17:25:46Z&se=2026-12-25T01:40:46Z&spr=https&sv=2026-02-06&sr=b&sig=V2EG6fI3w9toj3Hi3QB9i0GxrqAA2T9KJOd3AsYsMrw%3D" type="video/mp4">
+    </video>
+    <h3>Video 3</h3><p>Discover new content.</p>
+  </div>
+  <div class="video-card">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="https://videoplatforms2026.blob.core.windows.net/vodeos/37088-413229662_medium.mp4?sp=r&st=2026-12-18T17:26:45Z&se=2026-12-25T01:41:45Z&spr=https&sv=2026-02-06&sr=b&sig=vY0%2BY7xvcV%2BzZq%2Fj3seEjVa3kDzzei8n9Y%2Bj1ViFyJE%3D" type="video/mp4">
+    </video>
+    <h3>Video 4</h3><p>Enjoy the experience.</p>
+  </div>
+</section>
+<footer>VideoPlatform – Cloud-based video sharing prototype</footer>
+<script>
+const videos = document.querySelectorAll("video");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        const video = entry.target;
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            video.play().catch(error => {
+                console.log("Autoplay blocked:", error);
+            });
+        } else {
+            video.pause();
+        }
+    });
+}, {
+    threshold: [0, 0.6, 1]
+});
+
+videos.forEach(video => {
+    observer.observe(video);
+});
+</script>
+</body>
+</html>
